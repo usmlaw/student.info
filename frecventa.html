@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Student info — Mozilla Firefox</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Containerul principal */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Link-ul de ieșire */
+        .logout-container {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .logout-link {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Meniul de navigare (Tab-uri) */
+        .nav-tabs {
+            border-bottom: 1px solid #b5b5b5;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 2px;
+        }
+        .tab {
+            padding: 6px 12px;
+            border: 1px solid #b5b5b5;
+            border-bottom: none;
+            background-color: #f9f9f9;
+            color: #0066cc;
+            text-decoration: none;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+        }
+        .tab.active {
+            background-color: #ffffff;
+            color: #333333;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Informații Semestru și Curs */
+        .info-header {
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .info-header:first-of-type {
+            margin-top: 0;
+        }
+        .info-header .semester {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .info-header .code {
+            margin-bottom: 15px;
+        }
+        .info-header .subject-title {
+            font-weight: bold;
+            border-bottom: 1px solid #cdcdcd;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #111111;
+        }
+
+        /* Structura listei de activități/teme */
+        .activity-section {
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+        
+        .section-type-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            background-color: #f2f2f2;
+            padding: 6px 8px;
+            border-radius: 3px;
+            margin-bottom: 5px;
+        }
+        .professor-name {
+            text-align: right;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        /* Rândurile cu lecții/teme */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 8px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .activity-item:hover {
+            background-color: #fcfcfc;
+        }
+        .activity-text {
+            color: #000000;
+            padding-right: 20px;
+            text-align: left;
+        }
+        .activity-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            white-space: nowrap;
+            color: #333333;
+        }
+        .activity-date {
+            width: 110px;
+        }
+        .activity-status {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #2b2b2b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <div class="logout-container">
+        <span class="logout-link">Ieșire</span>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="home.html" class="tab">Home</a>
+        <a href="frecventa.html" class="tab active">Evidenta frecventei(semestr. curent)</a>
+        <a href="evaluare.html" class="tab">Evaluare</a>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+        <div class="code">DR2513</div>
+        <div class="subject-title">Drept administrativ</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Rusu Viorel Victor</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni fundamentale pentru dreptul administrativ</div><div class="activity-meta"><span class="activity-date">02.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Principiile dreptului administrativ/administrației publice</div><div class="activity-meta"><span class="activity-date">09.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și obiectul dreptului administrativ</div><div class="activity-meta"><span class="activity-date">11.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Subiectele și izvoarele dreptului administrativ</div><div class="activity-meta"><span class="activity-date">16.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Caracteristica generală a autorităților administrației publice</div><div class="activity-meta"><span class="activity-date">23.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Guvernul Republicii Moldova</div><div class="activity-meta"><span class="activity-date">25.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organele centrale de specialitate ale administrației publice</div><div class="activity-meta"><span class="activity-date">02.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea administrației publice locale</div><div class="activity-meta"><span class="activity-date">09.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Statutul juridic al autorităților administrației publice locale</div><div class="activity-meta"><span class="activity-date">11.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și categoriile funcțiilor publice</div><div class="activity-meta"><span class="activity-date">16.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Instruirea și ocuparea funcției publice</div><div class="activity-meta"><span class="activity-date">23.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile, obligațiile și incompatibilitățile față de demnitari și funcționarii publici</div><div class="activity-meta"><span class="activity-date">25.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Modificarea, suspendarea și încetarea raporturilor de serviciu ale demnitarilor și funcționarilor publici</div><div class="activity-meta"><span class="activity-date">27.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actele administrative și alte forme de realizare a administrației publice</div><div class="activity-meta"><span class="activity-date">06.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Contractul administrativ</div><div class="activity-meta"><span class="activity-date">08.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Procedura administrativă</div><div class="activity-meta"><span class="activity-date">22.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Metodele de realizare a administrației publice</div><div class="activity-meta"><span class="activity-date">27.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Caracteristica generală a răspunderii în dreptul administrativ</div><div class="activity-meta"><span class="activity-date">04.05.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Asigurarea legalității și disciplinei in domeniul administrației publice</div><div class="activity-meta"><span class="activity-date">06.05.2026 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Rusu Viorel Victor</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Introducere în studiul disciplinei DA</div><div class="activity-meta"><span class="activity-date">06.02.2026 13:15</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiuni fundamentale pentru dreptul administrativ</div><div class="activity-meta"><span class="activity-date">11.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Principiile dreptului administrativ/administrației publice</div><div class="activity-meta"><span class="activity-date">13.02.2026 13:15</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și obiectul dreptului administrativ</div><div class="activity-meta"><span class="activity-date">20.02.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Normele și raporturile juridice administrative</div><div class="activity-meta"><span class="activity-date">25.02.2026 08:00</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Subiectele și izvoarele dreptului administrativ</div><div class="activity-meta"><span class="activity-date">27.02.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și trăsăturile autorităților administrației publice</div><div class="activity-meta"><span class="activity-date">06.03.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea 1</div><div class="activity-meta"><span class="activity-date">11.03.2026 08:00</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemul administrației publice</div><div class="activity-meta"><span class="activity-date">13.03.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Guvernul Republicii Moldova</div><div class="activity-meta"><span class="activity-date">20.03.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organele centrale de specialitate ale administrației publice</div><div class="activity-meta"><span class="activity-date">25.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiuni generale privind administrația publică locală</div><div class="activity-meta"><span class="activity-date">27.03.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Statutul juridic al autorităților administrației publice locale</div><div class="activity-meta"><span class="activity-date">03.04.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și categoriile funcțiilor publice</div><div class="activity-meta"><span class="activity-date">08.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Instituirea și ocuparea funcției publice</div><div class="activity-meta"><span class="activity-date">10.04.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea 2</div><div class="activity-meta"><span class="activity-date">22.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile, obligațiile și incompatibilitățile față de demnitari și funcționarii publici</div><div class="activity-meta"><span class="activity-date">24.04.2026 13:15</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formele de realizare a administrației publice</div><div class="activity-meta"><span class="activity-date">06.05.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Procedura administrativă. Recapitulare</div><div class="activity-meta"><span class="activity-date">08.05.2026 13:15</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+
+        <div class="subject-title">Drept civil. Partea generala. Pers. fizica. Pers. juridica</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Beliban-Ratoi Ludmila</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni introductive privind dreptul privat</div><div class="activity-meta"><span class="activity-date">03.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Principiile dreptului civil</div><div class="activity-meta"><span class="activity-date">04.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele dreptului civil</div><div class="activity-meta"><span class="activity-date">10.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele dreptului civil</div><div class="activity-meta"><span class="activity-date">17.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Acțiunea legii în timp, spațiu și asupra persoanei</div><div class="activity-meta"><span class="activity-date">18.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Raportul juridic civil</div><div class="activity-meta"><span class="activity-date">24.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizică - subiect de drept civil</div><div class="activity-meta"><span class="activity-date">03.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizică</div><div class="activity-meta"><span class="activity-date">04.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizică</div><div class="activity-meta"><span class="activity-date">10.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridică</div><div class="activity-meta"><span class="activity-date">17.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridică</div><div class="activity-meta"><span class="activity-date">18.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridică</div><div class="activity-meta"><span class="activity-date">24.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridică</div><div class="activity-meta"><span class="activity-date">31.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Obiectul raportului juridic civil</div><div class="activity-meta"><span class="activity-date">01.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actul juridic civil</div><div class="activity-meta"><span class="activity-date">07.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Condițiile de valabilitate ale actului juridic civil</div><div class="activity-meta"><span class="activity-date">21.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Condițiile de valabilitate ale actului juridic civil</div><div class="activity-meta"><span class="activity-date">28.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Nulitatea Actului juridic civil</div><div class="activity-meta"><span class="activity-date">29.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reprezentarea și procura</div><div class="activity-meta"><span class="activity-date">05.05.2026 08:00</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Vlaicu Inga Ivan</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni introductive privind dreptul privat.</div><div class="activity-meta"><span class="activity-date">02.02.2026 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Caracteristica generală a dreptului civil.</div><div class="activity-meta"><span class="activity-date">04.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Caracteristica generală a dreptului civil.</div><div class="activity-meta"><span class="activity-date">09.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele dreptului civil.</div><div class="activity-meta"><span class="activity-date">16.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele dreptului civil.</div><div class="activity-meta"><span class="activity-date">18.02.2026 11:30</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Raportul juridic civil.</div><div class="activity-meta"><span class="activity-date">23.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">02.03.2026 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">04.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana fizica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">09.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">16.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">18.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoana juridica - subiect al raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">23.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Obiectele raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">30.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Obiectele raportului juridic civil.</div><div class="activity-meta"><span class="activity-date">01.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actul juridic civil.</div><div class="activity-meta"><span class="activity-date">06.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actul juridic civil.</div><div class="activity-meta"><span class="activity-date">27.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actul juridic civil.</div><div class="activity-meta"><span class="activity-date">29.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Actul juridic civil.</div><div class="activity-meta"><span class="activity-date">04.05.2026 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+
+        <div class="subject-title">Drept constitutional si institutii politice (partea 2)</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Cuciurca Doina Vasile</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Sistemul politic în doctrina dreptului constituțional</div><div class="activity-meta"><span class="activity-date">06.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemul politic în doctrina dreptului constituțional</div><div class="activity-meta"><span class="activity-date">13.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemul politic în doctrina dreptului constituțional</div><div class="activity-meta"><span class="activity-date">20.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Parlamentul – organul reprezentativ al poporului</div><div class="activity-meta"><span class="activity-date">27.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Mandatul parlamentar și formele de protecție ale acestuia</div><div class="activity-meta"><span class="activity-date">06.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura și organizarea internă a Parlamentului Republicii Moldova</div><div class="activity-meta"><span class="activity-date">13.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Funcțiile Parlamentului</div><div class="activity-meta"><span class="activity-date">20.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Funcțiile Parlamentului</div><div class="activity-meta"><span class="activity-date">30.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Instituția șefului statului</div><div class="activity-meta"><span class="activity-date">03.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Guvernul - pilonul puterii executive</div><div class="activity-meta"><span class="activity-date">10.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Autoritatea (puterea) judecătorească</div><div class="activity-meta"><span class="activity-date">24.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Curtea Constituțională – garant al supremației Constituției</div><div class="activity-meta"><span class="activity-date">08.05.2026 11:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Cojocaru Vladimir</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Tema introductivă / Dezbatere</div><div class="activity-meta"><span class="activity-date">19.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizațiile necomerciale și alte forme de asociere a cetățenilor în cadrul sistemului politic</div><div class="activity-meta"><span class="activity-date">26.02.2026 11:30</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema 2. Parlamentul – organul reprezentativ al poporului</div><div class="activity-meta"><span class="activity-date">05.03.2026 11:30</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema 3</div><div class="activity-meta"><span class="activity-date">19.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema 4</div><div class="activity-meta"><span class="activity-date">26.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema 5 FUNCȚIILE PARLAMENTULUI</div><div class="activity-meta"><span class="activity-date">02.04.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Instituția șefului statului</div><div class="activity-meta"><span class="activity-date">09.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Guvernul – pilonul puterii executive</div><div class="activity-meta"><span class="activity-date">23.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testare 2</div><div class="activity-meta"><span class="activity-date">30.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Autoritatea Judecătorească</div><div class="activity-meta"><span class="activity-date">07.05.2026 11:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+
+        <div class="subject-title">Drept institutional al UE</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Suceveanu Natalia Victor</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Contextul internaţional al constituirii Comunităţilor europene (CECO, CEE, CEEA)</div><div class="activity-meta"><span class="activity-date">06.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Contextul internaţional al constituirii Comunităţilor europene</div><div class="activity-meta"><span class="activity-date">13.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Contextul internaţional al constituirii Comunităţilor europene</div><div class="activity-meta"><span class="activity-date">20.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Extinderea Uniunii Europene şi procesul de aderare la Uniunea europeană</div><div class="activity-meta"><span class="activity-date">27.02.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura instituțională a Uniunii Europene moderne. Consiliul European, Preşedintele Consiliului European şi Înaltul Reprezentant</div><div class="activity-meta"><span class="activity-date">06.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dreptul instituţional al UE definiţie, specific, izvoare şi principia</div><div class="activity-meta"><span class="activity-date">13.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Consiliul Uniunii Europene: legiuitor și factor de decizie</div><div class="activity-meta"><span class="activity-date">20.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Rolul Comisiei Europeane în calitate de gardian al Tratatelor Uniunii</div><div class="activity-meta"><span class="activity-date">27.03.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Parlamentul European, forum pentru dezbaterile politice și luarea de decizii</div><div class="activity-meta"><span class="activity-date">03.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Procedurile de adoptare a deciziilor la nivelul Uniunii Europene</div><div class="activity-meta"><span class="activity-date">10.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemul jurisdicțional al UE</div><div class="activity-meta"><span class="activity-date">24.04.2026 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Relațiile RM-UE</div><div class="activity-meta"><span class="activity-date">08.05.2026 08:00</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Babara Valeriu Ion</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Contextul internațional al constituirii Comunităților Europene.</div><div class="activity-meta"><span class="activity-date">02.02.2026 11:30</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Constituirea Comunității europene a cărbunelui și oțelului.</div><div class="activity-meta"><span class="activity-date">09.02.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Evoluția Comunităților europene în perioada 1958 - 1969.</div><div class="activity-meta"><span class="activity-date">16.02.2026 11:30</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Crearea Uniunii Europene.</div><div class="activity-meta"><span class="activity-date">23.02.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Processul de extindere a Uniunii Europene.</div><div class="activity-meta"><span class="activity-date">02.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dreptul Instituțional al Uniunii Europene.</div><div class="activity-meta"><span class="activity-date">09.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea I-a</div><div class="activity-meta"><span class="activity-date">16.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura instituțională a Uniunii Europene. Consiliul European.</div><div class="activity-meta"><span class="activity-date">23.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Consiliul Uniunii Europene.</div><div class="activity-meta"><span class="activity-date">30.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Comisia Europeană.</div><div class="activity-meta"><span class="activity-date">06.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Parlamentul European.</div><div class="activity-meta"><span class="activity-date">27.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea a Ii-a.</div><div class="activity-meta"><span class="activity-date">04.05.2026 11:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+        <div class="subject-title">Educatia fizica</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Raileanu Valeriu</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Șahul. Reguli de joc: geometria tablei de șah</div><div class="activity-meta"><span class="activity-date">13.02.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Volei. Regulament. Aranjarea jucătorilor.</div><div class="activity-meta"><span class="activity-date">27.02.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Baschet. Tehnica de posesie a mingii.</div><div class="activity-meta"><span class="activity-date">13.03.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Badminton. Priza rachetei, deplasari, serviciu</div><div class="activity-meta"><span class="activity-date">27.03.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tenis de masa. Regulament. Organizare competitii</div><div class="activity-meta"><span class="activity-date">10.04.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Fitness forta. Exercitii pentru diverse grupe de muschi</div><div class="activity-meta"><span class="activity-date">24.04.2026 15:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Teste de control</div><div class="activity-meta"><span class="activity-date">08.05.2026 16:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+
+        <div class="subject-title">Tehnologii informationale de comunicare</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>laborator</div>
+            <div class="professor-name">Braguta Galina Constantin</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Sisteme eLearning. Gestionarea contului în sistemul Moodle.</div><div class="activity-meta"><span class="activity-date">03.02.2026 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Evoluţia tehnologiilor informaţionale de comunicare. Securitatea informaţiei.</div><div class="activity-meta"><span class="activity-date">06.02.2026 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Gestionarea fișierelor în sistemul de operare.</div><div class="activity-meta"><span class="activity-date">10.02.2026 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Procesoarele textuale. Reguli şi norme de tehnoredactare.</div><div class="activity-meta"><span class="activity-date">13.02.2026 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Navigarea rapidă în cadrul unui document. Metode rapide de selectare.</div><div class="activity-meta"><span class="activity-date">17.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Inserarea comentariilor, chenarelor, referinţelor în documente.</div><div class="activity-meta"><span class="activity-date">19.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formatarea antetului şi subsolului.</div><div class="activity-meta"><span class="activity-date">20.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Găsirea şi înlocuirea textelor, caracterelor speciale.</div><div class="activity-meta"><span class="activity-date">24.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Utilizarea metacaracterelor.</div><div class="activity-meta"><span class="activity-date">27.02.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Stiluri: utilizare, creare, modificare.</div><div class="activity-meta"><span class="activity-date">03.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Inserarea şi formatarea cuprinsului automat.</div><div class="activity-meta"><span class="activity-date">05.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formatare tabele, imagini.</div><div class="activity-meta"><span class="activity-date">06.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formatare diagrame, scheme, infografice.</div><div class="activity-meta"><span class="activity-date">10.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formatarea documentelor specifice.</div><div class="activity-meta"><span class="activity-date">13.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Atestare1</div><div class="activity-meta"><span class="activity-date">17.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Prezentări electronice - conținut și formă.</div><div class="activity-meta"><span class="activity-date">20.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Etapele realizării unei prezentări electronice.</div><div class="activity-meta"><span class="activity-date">24.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tranziții. Animaţii.</div><div class="activity-meta"><span class="activity-date">27.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Acțiuni / Legături.</div><div class="activity-meta"><span class="activity-date">31.03.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Procesoare tabelare. Formatarea tabelelor.</div><div class="activity-meta"><span class="activity-date">02.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Prelucrarea statistică a datelor.</div><div class="activity-meta"><span class="activity-date">03.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Gestionarea bazelor de date în procesoare tabelare.</div><div class="activity-meta"><span class="activity-date">07.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sortare, filtrare avansată.</div><div class="activity-meta"><span class="activity-date">10.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reprezentarea grafică a datelor.</div><div class="activity-meta"><span class="activity-date">21.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Formatarea și integrarea diagramelor în alte fișiere.</div><div class="activity-meta"><span class="activity-date">23.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Servicii Internet, Cloud, AI.</div><div class="activity-meta"><span class="activity-date">24.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Căutare avansată a informaţiei în Internet. Operatori de căutare.</div><div class="activity-meta"><span class="activity-date">28.04.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Atestare 2</div><div class="activity-meta"><span class="activity-date">05.05.2026 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Gestionarea datelor online. Utilizarea serviciului Google Drive.</div><div class="activity-meta"><span class="activity-date">08.05.2026 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 02</div>
+        <div class="subject-title">Antreprenoriat inovativ</div>
+    </div>
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Nirean Eduard</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Introducere în antreprenoriatul inovativ. Concepte și definiții</div><div class="activity-meta"><span class="activity-date">05.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Ecosistemul de inovare și rolul startup-urilor</div><div class="activity-meta"><span class="activity-date">09.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Identificarea oportunităților de afaceri și gândirea creativă</div><div class="activity-meta"><span class="activity-date">12.02.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Metodologia Design Thinking în dezvoltarea produselor</div><div class="activity-meta"><span class="activity-date">16.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Analiza pieței și segmentarea clienților țintă</div><div class="activity-meta"><span class="activity-date">19.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Modelul de afaceri Lean Canvas vs. Business Model Canvas</div><div class="activity-meta"><span class="activity-date">23.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Definirea propunerii de valoare unice (Unique Value Proposition)</div><div class="activity-meta"><span class="activity-date">26.02.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Conceptul de Minimum Viable Product (MVP) și testarea lui</div><div class="activity-meta"><span class="activity-date">02.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Strategii de proprietate intelectuală și protecția inovațiilor</div><div class="activity-meta"><span class="activity-date">05.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Managementul riscului în proiectele antreprenoriale inovative</div><div class="activity-meta"><span class="activity-date">09.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Planificarea financiară și structura de costuri pentru startup-uri</div><div class="activity-meta"><span class="activity-date">12.03.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Surse de finanțare: Business Angels, Venture Capital și Crowdfunding</div><div class="activity-meta"><span class="activity-date">16.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Strategii de marketing digital și lansarea produsului pe piață</div><div class="activity-meta"><span class="activity-date">19.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tehnici de vnzări și negociere pentru antreprenori</div><div class="activity-meta"><span class="activity-date">23.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Modele de monetizare și scalarea afacerii inovative</div><div class="activity-meta"><span class="activity-date">26.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Metode de pivotare în funcție de feedback-ul pieței</div><div class="activity-meta"><span class="activity-date">30.03.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Echipa antreprenorială: roluri, cultură organizațională și leadership</div><div class="activity-meta"><span class="activity-date">02.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dezvoltarea pitch-ului și prezentarea în fața investitorilor</div><div class="activity-meta"><span class="activity-date">06.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Inovarea deschisă (Open Innovation) și transferul tehnologic</div><div class="activity-meta"><span class="activity-date">09.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Antreprenoriat social și inovații durabile</div><div class="activity-meta"><span class="activity-date">13.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Globalizarea afacerilor și accesul pe piețele internaționale</div><div class="activity-meta"><span class="activity-date">16.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Analiza concurențială și poziționarea strategică</div><div class="activity-meta"><span class="activity-date">20.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Managementul lanțului de valoare în economia digitală</div><div class="activity-meta"><span class="activity-date">23.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Metode agile (Scrum, Kanban) aplicate în proiecte noi</div><div class="activity-meta"><span class="activity-date">27.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Inovații disruptive și transformarea modelelor tradiționale</div><div class="activity-meta"><span class="activity-date">30.04.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Guvernanța corporativă și aspecte legale în startup-uri</div><div class="activity-meta"><span class="activity-date">04.05.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Indicatori cheie de performanță (KPI) pentru afaceri noi</div><div class="activity-meta"><span class="activity-date">07.05.2026 11:30</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Strategii de exit pentru fondatori (M&A, IPO)</div><div class="activity-meta"><span class="activity-date">11.05.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Studiu de caz: Analiza unor startup-uri de succes globale</div><div class="activity-meta"><span class="activity-date">14.05.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Studiu de caz: Inovații pe piața din Republica Moldova</div><div class="activity-meta"><span class="activity-date">18.05.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Prezentarea proiectelor de grup - Sesiunea 1</div><div class="activity-meta"><span class="activity-date">21.05.2026 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Evaluarea finală a planurilor de afaceri inovative</div><div class="activity-meta"><span class="activity-date">25.05.2026 11:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+
+   <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Nirean Eduard</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Dezbatere: Ecosistemul startup-urilor și oportunitățile de inovare</div><div class="activity-meta"><span class="activity-date">05.02.2026 9:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Aplicație practică: Generarea ideilor de afaceri și Design Thinking</div><div class="activity-meta"><span class="activity-date">12.02.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Studiu de caz: Analiza pieței și segmentarea clienților</div><div class="activity-meta"><span class="activity-date">19.02.2026 9:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Testare I (Laborator / Evaluare Lean Canvas)</div><div class="activity-meta"><span class="activity-date">26.02.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Atelier practic: Definirea propunerii de valoare unice (UVP)</div><div class="activity-meta"><span class="activity-date">05.03.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Proiectarea și testarea unui Minimum Viable Product (MVP)</div><div class="activity-meta"><span class="activity-date">12.03.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Analiză: Strategii de protecție a proprietății intelectuale</div><div class="activity-meta"><span class="activity-date">19.03.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Managementul riscurilor și planificarea financiară a startup-ului</div><div class="activity-meta"><span class="activity-date">26.03.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Simulare: Negocierea și atragerea finanțărilor (Angels & VC)</div><div class="activity-meta"><span class="activity-date">02.04.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">A II-a testare (Evaluare plan de marketing și monetizare)</div><div class="activity-meta"><span class="activity-date">09.04.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Analiză structurală: Formarea echipei și cultul organizațional</div><div class="activity-meta"><span class="activity-date">23.04.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tehnici de Pitching: Pregătirea prezentării pentru investitori</div><div class="activity-meta"><span class="activity-date">30.04.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dezbatere: Inovarea deschisă și modelele de business disruptive</div><div class="activity-meta"><span class="activity-date">07.05.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Studiu aplicat: Indicatori KPI și strategii de scalare a afacerii</div><div class="activity-meta"><span class="activity-date">14.05.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Prezentarea proiectelor de grup în fața comisiei - Sesiunea I</div><div class="activity-meta"><span class="activity-date">21.05.2026 9:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sesiune finală de feedback și validare a planurilor inovative</div><div class="activity-meta"><span class="activity-date">28.05.2026 9:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    
+
+    <div class="info-header">
+        <div class="semester">semestru 01</div>
+        <div class="subject-title">Drept constitutional si institutii politice (partea 1)</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Cuciurca Doina Vasile</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Drept constituțional - ramură fundamentală a sistemului de drept</div><div class="activity-meta"><span class="activity-date">03.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drept constituțional ca știință juridică și ca disciplină didactică</div><div class="activity-meta"><span class="activity-date">17.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Teoria Constituției (U.1-2 / U. 3-6 / U.7-8 / U.9)</div><div class="activity-meta"><span class="activity-date">01.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dezvoltarea constituțională a Republicii Moldova</div><div class="activity-meta"><span class="activity-date">15.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Statul în doctrina dreptului constituțional</div><div class="activity-meta"><span class="activity-date">22.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea administrativ - teritorială</div><div class="activity-meta"><span class="activity-date">30.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Instituția juridică a cetățeniei</div><div class="activity-meta"><span class="activity-date">05.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile, libertățile și îndatoririle fundamentale ale omului și cetățeanului</div><div class="activity-meta"><span class="activity-date">13.11.2025 08:00</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Cuciurca Doina Vasile</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Drept constituțional - ramură fundamentală a sistemului de drept</div><div class="activity-meta"><span class="activity-date">04.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Drept constituțional ca știință juridică și ca disciplină didactică</div><div class="activity-meta"><span class="activity-date">25.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Teoria Constituției (U.1-4)</div><div class="activity-meta"><span class="activity-date">02.10.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea nr.1</div><div class="activity-meta"><span class="activity-date">09.10.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Teoria Constituției (U.5-9)</div><div class="activity-meta"><span class="activity-date">16.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dezvoltarea constituțională a Republicii Moldova</div><div class="activity-meta"><span class="activity-date">23.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Statul în doctrina dreptului constituțional</div><div class="activity-meta"><span class="activity-date">30.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea administrativ - teritorială</div><div class="activity-meta"><span class="activity-date">13.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Instituția juridică a cetățeniei</div><div class="activity-meta"><span class="activity-date">20.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea Nr. 2</div><div class="activity-meta"><span class="activity-date">27.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile, libertățile și îndatoririle fundamentale</div><div class="activity-meta"><span class="activity-date">04.12.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemul electoral</div><div class="activity-meta"><span class="activity-date">11.12.2025 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 01</div>
+        <div class="subject-title">Drept privat roman</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Tarlapan Artur Vladimir</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni generale privind Dreptul privat roman</div><div class="activity-meta"><span class="activity-date">01.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Periodizarea evoluției istorice a Dreptului privat roman</div><div class="activity-meta"><span class="activity-date">05.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Sistemele Dreptului privat roman</div><div class="activity-meta"><span class="activity-date">08.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele Dreptului privat roman</div><div class="activity-meta"><span class="activity-date">15.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Procedura civilă romană</div><div class="activity-meta"><span class="activity-date">22.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Statutul juridic al persoanelor</div><div class="activity-meta"><span class="activity-date">06.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Raporturile juridice familiale</div><div class="activity-meta"><span class="activity-date">17.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Patrimoniul</div><div class="activity-meta"><span class="activity-date">27.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Posesia</div><div class="activity-meta"><span class="activity-date">31.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea și categoriile dreptului de proprietate</div><div class="activity-meta"><span class="activity-date">03.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Modurile de dobândire a dreptului de proprietate</div><div class="activity-meta"><span class="activity-date">10.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Apărarea dreptului de proprietate</div><div class="activity-meta"><span class="activity-date">14.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile reale asupra lucrului altuia</div><div class="activity-meta"><span class="activity-date">17.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dreptul obligațional</div><div class="activity-meta"><span class="activity-date">24.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dreptul de moștenire</div><div class="activity-meta"><span class="activity-date">12.12.2025 08:00</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Hincu Victoria Ion</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noţiuni generale, obiectul reglementării şi structura DPR</div><div class="activity-meta"><span class="activity-date">03.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Periodizarea dezvoltării istorice a Dreptului privat roman</div><div class="activity-meta"><span class="activity-date">10.09.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Izvoarele Dreptului privat roman</div><div class="activity-meta"><span class="activity-date">17.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Codificarea lui Iustinian</div><div class="activity-meta"><span class="activity-date">24.09.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Exercitarea și apărarea drepturilor. Procedura civilă romană</div><div class="activity-meta"><span class="activity-date">01.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea I</div><div class="activity-meta"><span class="activity-date">08.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Persoanele şi statutul lor juridic</div><div class="activity-meta"><span class="activity-date">15.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Raporturile juridice familiale</div><div class="activity-meta"><span class="activity-date">22.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiunea de bun și clasificarea bunurilor</div><div class="activity-meta"><span class="activity-date">29.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Posesia și apărarea posesiei</div><div class="activity-meta"><span class="activity-date">05.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Dreptul de proprietate</div><div class="activity-meta"><span class="activity-date">12.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Drepturile reale asupra lucrului altuia</div><div class="activity-meta"><span class="activity-date">19.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Testarea II</div><div class="activity-meta"><span class="activity-date">26.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Noțiuni generale despre obligații. Executarea și stingerea obligațiilor</div><div class="activity-meta"><span class="activity-date">03.12.2025 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+
+<div class="info-header">
+        <div class="semester">semestru 01</div>
+
+        <div class="subject-title">Limba straina</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Braescu Andrei</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Introduction to Legal English: Concepts & Terms</div><div class="activity-meta"><span class="activity-date">02.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Introduction to Legal English: Concepts & Terms</div><div class="activity-meta"><span class="activity-date">03.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Constitutions. The structure and the power of the national government</div><div class="activity-meta"><span class="activity-date">09.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Constitutions. The structure and the power of the national government</div><div class="activity-meta"><span class="activity-date">10.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Constitutions. The structure and the power of the national government</div><div class="activity-meta"><span class="activity-date">16.09.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Constitutions. The structure and the power of the national government</div><div class="activity-meta"><span class="activity-date">17.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Constitutions. The structure and the power of the national government</div><div class="activity-meta"><span class="activity-date">23.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Legal Profession in the UK and USA</div><div class="activity-meta"><span class="activity-date">24.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Legal Profession in the UK and USA</div><div class="activity-meta"><span class="activity-date">30.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">The Legal Profession in the UK and USA</div><div class="activity-meta"><span class="activity-date">01.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of the Law of Tort</div><div class="activity-meta"><span class="activity-date">07.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of the Law of Tort</div><div class="activity-meta"><span class="activity-date">08.10.2025 08:00</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">1st Mid-Term</div><div class="activity-meta"><span class="activity-date">15.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of the Law of Tort</div><div class="activity-meta"><span class="activity-date">21.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of the Law of Tort</div><div class="activity-meta"><span class="activity-date">22.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Contract Law</div><div class="activity-meta"><span class="activity-date">28.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Contract Law</div><div class="activity-meta"><span class="activity-date">29.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Contract Law</div><div class="activity-meta"><span class="activity-date">04.11.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Employment Law</div><div class="activity-meta"><span class="activity-date">05.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Employment Law</div><div class="activity-meta"><span class="activity-date">11.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">The Language of Employment Law</div><div class="activity-meta"><span class="activity-date">12.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Modern Letter Writing</div><div class="activity-meta"><span class="activity-date">18.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">19.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">25.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">26.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">2nd Mid Term</div><div class="activity-meta"><span class="activity-date">02.12.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">03.12.2025 08:00</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">09.12.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Criminal Law</div><div class="activity-meta"><span class="activity-date">10.12.2025 08:00</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 01</div>
+
+        <div class="subject-title">Organizarea profesiilor juridice</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>seminar</div>
+            <div class="professor-name">Fetescu Andrian</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni generale privind justiția și principiile ei. Sistemul profesiilor juridice.</div><div class="activity-meta"><span class="activity-date">02.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura și funcționarea sistemului de instanțe judecătorești. Consiliul Superior al Magistraturii.</div><div class="activity-meta"><span class="activity-date">09.09.2025 09:45</span><span class="activity-status">9</span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea statutului de judecător.</div><div class="activity-meta"><span class="activity-date">16.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea profesiilor de asistent, grefier.</div><div class="activity-meta"><span class="activity-date">23.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura și funcționarea Procuraturii. Reglementarea profesiei de procuror, personal al procuraturii.</div><div class="activity-meta"><span class="activity-date">30.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea statutului de ofițer de urmărire penală și ofițer special de investigație</div><div class="activity-meta"><span class="activity-date">07.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organele poliției, organele securității statului și organele de stat în domeniul asigurării ordinii publice.</div><div class="activity-meta"><span class="activity-date">21.10.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Avocatura. Organizarea profesiei de avocat.</div><div class="activity-meta"><span class="activity-date">28.10.2025 09:45</span><span class="activity-status">10</span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de executor judecătoresc.</div><div class="activity-meta"><span class="activity-date">04.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de administrator autorizat.</div><div class="activity-meta"><span class="activity-date">11.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de notar.</div><div class="activity-meta"><span class="activity-date">18.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea activității de mediator.</div><div class="activity-meta"><span class="activity-date">25.11.2025 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Fetescu Andrian</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Noțiuni generale privind justiția și principiile ei. Sistemul profesiilor juridice.</div><div class="activity-meta"><span class="activity-date">02.09.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura și funcționarea sistemului de instanțe judecătorești. Consiliul Superior al Magistraturii.</div><div class="activity-meta"><span class="activity-date">09.09.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea statutului de judecător.</div><div class="activity-meta"><span class="activity-date">16.09.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea profesiilor de asistent, grefier.</div><div class="activity-meta"><span class="activity-date">23.09.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Structura și funcționarea Procuraturii. Reglementarea profesiei de procuror, personal al procuraturii.</div><div class="activity-meta"><span class="activity-date">30.09.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Reglementarea statutului de ofițer de urmărire penală și ofițer special de investigație</div><div class="activity-meta"><span class="activity-date">07.10.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organele poliției, organele securității statului și organele de stat în domeniul asigurării ordinii publice.</div><div class="activity-meta"><span class="activity-date">21.10.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Avocatura. Organizarea profesiei de avocat.</div><div class="activity-meta"><span class="activity-date">28.10.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de executor judecătoresc.</div><div class="activity-meta"><span class="activity-date">04.11.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de administrator autorizat.</div><div class="activity-meta"><span class="activity-date">11.11.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea profesiei de notar.</div><div class="activity-meta"><span class="activity-date">18.11.2025 11:30</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Organizarea activității de mediator.</div><div class="activity-meta"><span class="activity-date">25.11.2025 11:30</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+    <div class="info-header">
+        <div class="semester">semestru 01</div>
+
+        <div class="subject-title">Teoria generala a dreptului</div>
+    </div>
+
+    <div class="activity-section">
+        <div class="section-type-row">
+            <div>curs</div>
+            <div class="professor-name">Chicu Oleg Vasile</div>
+        </div>
+        <div class="activity-list">
+            <div class="activity-item"><div class="activity-text">Tema I : Teoria generala adreptului. Notiuni generale.</div><div class="activity-meta"><span class="activity-date">01.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema I : Obiectul de studiu, baza metodologica si functiile TGD.</div><div class="activity-meta"><span class="activity-date">08.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema II : Originea statului si dreptului.</div><div class="activity-meta"><span class="activity-date">11.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema III : Caracteristica generala a statului.</div><div class="activity-meta"><span class="activity-date">15.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema III : Dimensiunile statului, scopul, sarcinile si functiile statului.</div><div class="activity-meta"><span class="activity-date">22.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema III : Forma(ele) statului. Aparatul de stat.</div><div class="activity-meta"><span class="activity-date">25.09.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema IV : Consideratii generale despre drept. Acceptiunile dreptului.</div><div class="activity-meta"><span class="activity-date">29.09.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema IV : Principiile,functiile si factorii de configurare adreptului.</div><div class="activity-meta"><span class="activity-date">06.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema V : Dreptul in sistemul normativ social. Reglementarea sociala si formele ei. Clasificarea normelor sociale.</div><div class="activity-meta"><span class="activity-date">09.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema VI : Norma juridica. Concept si trasaturile normei juridice.</div><div class="activity-meta"><span class="activity-date">13.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema VI : Structura normei juridice. Clasificarea normelor juridice.</div><div class="activity-meta"><span class="activity-date">20.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema VII : Conceptul de izvor a dreptului, clasificare. Caracteristica actului normativ (legea).</div><div class="activity-meta"><span class="activity-date">23.10.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema VIII : Praxiologia dreptului. Actiunea dreptului in timp,spatiu si asupra subiectilor.</div><div class="activity-meta"><span class="activity-date">27.10.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema IX : Legiferarea. Tehnica juridica si tehnica legislativa.</div><div class="activity-meta"><span class="activity-date">03.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema IX : Etapele legiferarii. Partile constitutive si elementele de structura a actului normativ juridic.</div><div class="activity-meta"><span class="activity-date">06.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema X : Sistemul dreptului. Diviziunile sistemului dreptului: norma juridica, institutia juridica, subramura si ramura dreptului.</div><div class="activity-meta"><span class="activity-date">10.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XI : Realizare dreptului, conceptul si formele realizarii dreptului.</div><div class="activity-meta"><span class="activity-date">17.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XII : Interpretarea dreptului (normei juridice). Concept, formele,metodele si rezultatele interpretarii.</div><div class="activity-meta"><span class="activity-date">20.11.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XIII : Raportul juridic. Concet, particularitatile si premisele raportului juridic.</div><div class="activity-meta"><span class="activity-date">24.11.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XIII : Structura raportului juridic. Tema XVI : Raspunderea juridica. Concept si trasaturile. Conditiile atragerii la raspundere juridica.</div><div class="activity-meta"><span class="activity-date">01.12.2025 09:45</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XVI : Modalitatile (formele) raspunderii juridice. Principiile raspunderii juridice. Conditiile si circumstantele care exclud sau inlatura raspundera juridica.</div><div class="activity-meta"><span class="activity-date">04.12.2025 08:00</span><span class="activity-status"></span></div></div>
+            <div class="activity-item"><div class="activity-text">Tema XIV : Cultura si constiinta juridica. Tema XV : Legalitatea si ordine legala.</div><div class="activity-meta"><span class="activity-date">08.12.2025 09:45</span><span class="activity-status"></span></div></div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+</body>
+</html>
